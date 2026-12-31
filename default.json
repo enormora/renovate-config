@@ -25,6 +25,10 @@
   "postUpdateOptions": [
     "npmInstallTwice"
   ],
+  "vulnerabilityAlerts": {
+    "minimumReleaseAge": null,
+    "automerge": true
+  },
   "lockFileMaintenance": {
     "enabled": true,
     "automerge": true,
