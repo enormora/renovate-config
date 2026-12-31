@@ -69,9 +69,11 @@ Dependency updates target the latest release instead of opening separate PRs for
 
 Lock file maintenance keeps the three-day release age setting but disables its `renovate/stability-days` status check. Renovate cannot determine a release timestamp for the maintenance operation; Renovate passes the age cutoff to npm during lock file generation.
 
+`npmInstallTwice` runs every npm lock file update twice. Renovate removes packages that pin the old version of an updated dependency from the lock file, and a single `npm install` can restore them without their nested dependencies. `npm ci` then fails.
+
 ## Presets
 
-- `default.json`: base policy, labels, commit message prefix, release age, PR automerge, lock file maintenance, GitHub Action digest pinning, package grouping.
+- `default.json`: base policy, labels, commit message prefix, release age, PR automerge, lock file maintenance, npm lock file repair, GitHub Action digest pinning, package grouping.
 - `github-merge-queue.json`: GitHub performs automerges through its merge queue. Renovate rebases only when conflicted.
 - `renovate-automerge.json`: Renovate performs automerges during its own runs.
 - `node22.json`: pins the npm tool constraint below npm 11 for Node.js 22 projects.

@@ -22,6 +22,9 @@
   "automergeType": "pr",
   "automergeStrategy": "merge-commit",
   "ignoreTests": false,
+  "postUpdateOptions": [
+    "npmInstallTwice"
+  ],
   "lockFileMaintenance": {
     "enabled": true,
     "automerge": true,
