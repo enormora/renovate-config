@@ -32,6 +32,8 @@
   "lockFileMaintenance": {
     "enabled": true,
     "automerge": true,
+    "prConcurrentLimit": 0,
+    "prHourlyLimit": 0,
     "statusCheckNames": {
       "minimumReleaseAge": null
     }

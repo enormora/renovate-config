@@ -69,6 +69,8 @@ Dependency updates target the latest release instead of opening separate PRs for
 
 Lock file maintenance keeps the three-day release age setting but disables its `renovate/stability-days` status check. Renovate cannot determine a release timestamp for the maintenance operation; Renovate passes the age cutoff to npm during lock file generation.
 
+Lock file maintenance ignores the limits for open and hourly PRs. Renovate creates it after all other updates, so a repository with ten open Renovate PRs would never receive it.
+
 Security updates skip the release age and automerge once checks pass. Renovate picks the lowest fixed version. Requirements and limits:
 
 - Dependabot alerts must be enabled in the repository.
